@@ -1,0 +1,6 @@
+requests
+flask
+pdfplumber
+python-dotenv
+pymongo
+openai

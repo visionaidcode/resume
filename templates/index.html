@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visionaid Resume Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background: #f9fafb;
+            color: #333;
+        }
+        h1 {
+            color: #0077b6;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 300px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #0077b6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #005f87;
+        }
+        .answer-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Resume Search</h1>
+
+    <form method="POST">
+        <input type="text" name="query" placeholder=" What you want to know about the resume..." value="{{ query or '' }}" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if answer %}
+    <div class="answer-box">
+        <h3>Answer:</h3>
+        <p>{{ answer }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Remove this part if you don’t want to show the context -->
+    {% if context %}
+    <!-- You can comment this out or remove it completely -->
+    <!--
+    <div class="context-box">
+        <h4>Context used (for debugging):</h4>
+        <pre>{{ context }}</pre>
+    </div>
+    -->
+    {% endif %}
+
+</body>
+</html>
